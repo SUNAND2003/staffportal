@@ -90,7 +90,7 @@ function CanvasBg() {
     return () => { cancelAnimationFrame(rafId); window.removeEventListener("mousemove", onMouseMove); window.removeEventListener("resize", onResize); };
   }, []);
   return (
-    <canvas ref={canvasRef} style={{ position: "fixed", top: 0, left: 0, width: "100vw", height: "100vh", zIndex: 0, display: "block", background: "linear-gradient(135deg, #071638 0%, #0E2963 55%, #1A459D 100%)" }} />
+    <canvas ref={canvasRef} style={{ position: "fixed", top: 0, left: 0, width: "100vw", height: "100vh", zIndex: 0, display: "block", background: "#080808" }} />
   );
 }
 
@@ -149,41 +149,41 @@ export default function Login() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #071638; }
+        body { background: #080808; }
         .lg-root { min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; position: relative; z-index: 1; padding: 16px; }
-        .lg-card { position: relative; z-index: 10; width: 100%; max-width: 440px; background: rgba(11, 31, 77, 0.72); backdrop-filter: blur(32px) saturate(1.25); -webkit-backdrop-filter: blur(32px) saturate(1.25); border: 1px solid rgba(147, 197, 253, 0.22); border-radius: 24px; padding: 28px 40px 32px; box-shadow: 0 40px 100px rgba(4, 12, 34, 0.75), 0 0 0 1px rgba(255,255,255,0.06) inset, 0 1px 0 rgba(191, 219, 254, 0.22) inset; animation: cardIn 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+        .lg-card { position: relative; z-index: 10; width: 100%; max-width: 440px; background: #ffffff; border: 1px solid #d8e4f8; border-radius: 24px; padding: 30px 40px 32px; box-shadow: 0 30px 90px rgba(4, 12, 34, 0.45), 0 4px 16px rgba(26, 69, 157, 0.12); animation: cardIn 0.55s cubic-bezier(0.22,1,0.36,1) both; }
         @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .lg-logo-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
-        .lg-logo-badge { background: #ffffff; border-radius: 16px; padding: 12px 24px; box-shadow: 0 10px 28px rgba(4, 12, 34, 0.3); display: inline-flex; align-items: center; justify-content: center; animation: logoIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
-        .lg-logo-img { width: 200px; height: auto; max-height: 48px; object-fit: contain; display: block; }
+        .lg-logo-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
+        .lg-logo-badge { background: transparent; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; animation: logoIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
+        .lg-logo-img { width: 210px; height: auto; max-height: 52px; object-fit: contain; display: block; }
         @keyframes logoIn { from { opacity: 0; transform: scale(0.8) translateY(-8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-        .lg-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(147, 197, 253, 0.25) 30%, rgba(147, 197, 253, 0.25) 70%, transparent); margin-bottom: 14px; }
+        .lg-divider { height: 1px; background: linear-gradient(to right, transparent, #d8e4f8 25%, #d8e4f8 75%, transparent); margin-bottom: 16px; }
         .lg-heading { text-align: center; margin-bottom: 16px; }
-        .lg-heading h1 { font-size: 22px; font-weight: 600; color: #fff; letter-spacing: -0.01em; margin-bottom: 6px; }
-        .lg-heading p { font-size: 13px; font-weight: 400; color: rgba(219, 234, 254, 0.65); }
-        .lg-toggle { display: flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(147, 197, 253, 0.18); border-radius: 12px; padding: 4px; gap: 3px; margin-bottom: 22px; }
-        .lg-role-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 0; border-radius: 9px; font-size: 13px; font-weight: 500; color: rgba(219, 234, 254, 0.6); background: transparent; border: none; cursor: pointer; transition: all 0.2s ease; font-family: 'Sora', sans-serif; }
-        .lg-role-btn:hover:not(.lg-role-active) { color: #fff; }
-        .lg-role-active { background: #1A459D !important; color: #fff !important; font-weight: 600 !important; box-shadow: 0 4px 14px rgba(26, 69, 157, 0.5), 0 0 0 1px rgba(147, 197, 253, 0.3); }
+        .lg-heading h1 { font-size: 22px; font-weight: 700; color: #0B1F4D; letter-spacing: -0.01em; margin-bottom: 6px; }
+        .lg-heading p { font-size: 13px; font-weight: 400; color: #64748b; }
+        .lg-toggle { display: flex; background: #EEF3FC; border: 1px solid #D8E4F8; border-radius: 12px; padding: 4px; gap: 3px; margin-bottom: 22px; }
+        .lg-role-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 0; border-radius: 9px; font-size: 13px; font-weight: 600; color: #475569; background: transparent; border: none; cursor: pointer; transition: all 0.2s ease; font-family: 'Sora', sans-serif; }
+        .lg-role-btn:hover:not(.lg-role-active) { color: #1A459D; }
+        .lg-role-active { background: linear-gradient(135deg, #1A459D 0%, #2F61C8 100%) !important; color: #fff !important; font-weight: 600 !important; box-shadow: 0 4px 12px rgba(26, 69, 157, 0.3); }
         .lg-form { display: flex; flex-direction: column; gap: 14px; }
         .lg-field { display: flex; flex-direction: column; gap: 7px; }
-        .lg-field label { font-size: 11.5px; font-weight: 600; color: rgba(219, 234, 254, 0.7); letter-spacing: 0.08em; text-transform: uppercase; }
+        .lg-field label { font-size: 11.5px; font-weight: 600; color: #334155; letter-spacing: 0.08em; text-transform: uppercase; }
         .lg-input-wrap { position: relative; display: flex; align-items: center; }
-        .lg-input-icon { position: absolute; left: 14px; color: rgba(191, 219, 254, 0.45); pointer-events: none; transition: color 0.18s; }
-        .lg-input-wrap:focus-within .lg-input-icon { color: #93c5fd; }
-        .lg-input-wrap input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(147, 197, 253, 0.2); border-radius: 11px; padding: 12px 44px 12px 42px; font-size: 14px; font-family: 'Sora', sans-serif; font-weight: 400; color: #fff; outline: none; transition: border-color 0.18s, background 0.18s, box-shadow 0.18s; }
-        .lg-input-wrap input::placeholder { color: rgba(219, 234, 254, 0.3); }
-        .lg-input-wrap input:focus { border-color: #60a5fa; background: rgba(255,255,255,0.12); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22); }
-        .lg-eye-btn { position: absolute; right: 14px; background: none; border: none; cursor: pointer; color: rgba(191, 219, 254, 0.45); display: flex; align-items: center; padding: 0; transition: color 0.18s; }
-        .lg-eye-btn:hover { color: #fff; }
-        .lg-error { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; font-size: 13px; border-radius: 10px; padding: 11px 14px; text-align: center; font-weight: 500; }
-        .lg-submit { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 13px; background: linear-gradient(135deg, #1A459D 0%, #2F61C8 100%); color: #fff; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; border: 1px solid rgba(147, 197, 253, 0.3); border-radius: 11px; cursor: pointer; transition: background 0.18s, transform 0.15s, box-shadow 0.18s, opacity 0.18s; letter-spacing: 0.02em; box-shadow: 0 8px 24px rgba(26, 69, 157, 0.45); }
-        .lg-submit:hover:not(:disabled) { background: linear-gradient(135deg, #2151B5 0%, #3B70DC 100%); transform: translateY(-1px); box-shadow: 0 12px 32px rgba(47, 97, 200, 0.55); }
+        .lg-input-icon { position: absolute; left: 14px; color: #64748b; pointer-events: none; transition: color 0.18s; }
+        .lg-input-wrap:focus-within .lg-input-icon { color: #1A459D; }
+        .lg-input-wrap input { width: 100%; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 11px; padding: 12px 44px 12px 42px; font-size: 14px; font-family: 'Sora', sans-serif; font-weight: 500; color: #0F172A; outline: none; transition: border-color 0.18s, background 0.18s, box-shadow 0.18s; }
+        .lg-input-wrap input::placeholder { color: #94a3b8; }
+        .lg-input-wrap input:focus { border-color: #1A459D; background: #ffffff; box-shadow: 0 0 0 3px rgba(26, 69, 157, 0.15); }
+        .lg-eye-btn { position: absolute; right: 14px; background: none; border: none; cursor: pointer; color: #64748b; display: flex; align-items: center; padding: 0; transition: color 0.18s; }
+        .lg-eye-btn:hover { color: #1A459D; }
+        .lg-error { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; font-size: 13px; border-radius: 10px; padding: 11px 14px; text-align: center; font-weight: 500; }
+        .lg-submit { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 13px; background: linear-gradient(135deg, #1A459D 0%, #2F61C8 100%); color: #fff; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; border: none; border-radius: 11px; cursor: pointer; transition: background 0.18s, transform 0.15s, box-shadow 0.18s, opacity 0.18s; letter-spacing: 0.02em; box-shadow: 0 8px 24px rgba(26, 69, 157, 0.35); }
+        .lg-submit:hover:not(:disabled) { background: linear-gradient(135deg, #15377E 0%, #2455B8 100%); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(26, 69, 157, 0.45); }
         .lg-submit:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
         .lg-submit:disabled { opacity: 0.4; cursor: not-allowed; }
         .lg-spinner { width: 17px; height: 17px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: lgSpin 0.65s linear infinite; }
         @keyframes lgSpin { to { transform: rotate(360deg); } }
-        .lg-footer { margin-top: 22px; text-align: center; font-size: 11px; font-weight: 400; color: rgba(219, 234, 254, 0.45); letter-spacing: 0.04em; }
+        .lg-footer { margin-top: 22px; text-align: center; font-size: 11px; font-weight: 500; color: #64748b; letter-spacing: 0.04em; }
         @media (max-width: 500px) { .lg-card { padding: 30px 22px 26px; border-radius: 18px; max-width: 100%; } .lg-heading h1 { font-size: 19px; } }
       `}</style>
 
