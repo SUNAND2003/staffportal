@@ -179,14 +179,14 @@ export default function AdminConfig() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
       {/* SIDEBAR */}
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       {/* MAIN */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* HEADER */}
-        <div className="relative overflow-hidden bg-black border-b border-zinc-800 px-6 py-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] border-b border-[#2F61C8]/30 px-6 py-5 shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
@@ -213,7 +213,7 @@ export default function AdminConfig() {
                   />
                 ) : null}
                 {!getAvatarUrl(user?.avatarUrl) && (
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#111827] shadow-lg">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#1A459D] shadow-lg">
                     {user?.name?.[0] || "A"}
                   </div>
                 )}
@@ -352,7 +352,7 @@ export default function AdminConfig() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                   <div>
                     <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-seashore-50 text-seashore">
                         <Wifi size={18} />
                       </div>
                       <h3 className="text-lg font-bold text-gray-900">Company Network Restriction</h3>
@@ -380,18 +380,18 @@ export default function AdminConfig() {
 
                 {/* DETECTED IP BANNER */}
                 {detectedClientIp && (
-                  <div className="mb-5 rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="mb-5 rounded-2xl bg-seashore-50 border border-seashore-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <Globe size={18} className="text-indigo-600 shrink-0" />
+                      <Globe size={18} className="text-seashore shrink-0" />
                       <div>
-                        <p className="text-xs font-bold text-indigo-950">Detected Current IP Address</p>
-                        <p className="font-mono text-xs text-indigo-700 font-semibold break-all">{detectedClientIp}</p>
+                        <p className="text-xs font-bold text-seashore-900">Detected Current IP Address</p>
+                        <p className="font-mono text-xs text-seashore font-semibold break-all">{detectedClientIp}</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={handleUseCurrentIp}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-700 hover:bg-indigo-50 shadow-sm transition-all shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-seashore-200 text-xs font-bold text-seashore hover:bg-seashore-50 shadow-sm transition-all shrink-0"
                     >
                       <ShieldCheck size={14} className="text-emerald-600" />
                       Add to Allowed IPs
@@ -411,7 +411,7 @@ export default function AdminConfig() {
                         value={formData.allowedWifiSsid}
                         onChange={handleChange}
                         placeholder="e.g. HEXA_5G"
-                        className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-800 outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:shadow-lg"
+                        className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                       />
                     </div>
                     <p className="mt-1.5 text-xs text-gray-500">SSID displayed in alerts and headers for employees</p>
@@ -427,7 +427,7 @@ export default function AdminConfig() {
                       value={formData.allowedIpv6Prefixes}
                       onChange={handleChange}
                       placeholder="e.g. 2405:201:f006:b86f"
-                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:shadow-lg"
+                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     />
                     <p className="mt-1.5 text-xs text-gray-500">Matches client IPv6 beginning with this prefix</p>
                   </div>
@@ -442,7 +442,7 @@ export default function AdminConfig() {
                       value={formData.allowedIpv4Addresses}
                       onChange={handleChange}
                       placeholder="e.g. 49.47.199.103, 192.168.29."
-                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:shadow-lg"
+                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     />
                     <p className="mt-1.5 text-xs text-gray-500">Comma-separated office public IPv4 addresses</p>
                   </div>
@@ -457,7 +457,7 @@ export default function AdminConfig() {
                       value={formData.allowedSubnets}
                       onChange={handleChange}
                       placeholder="e.g. 192.168.29."
-                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-indigo-500 focus:bg-white focus:shadow-lg"
+                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-mono text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     />
                     <p className="mt-1.5 text-xs text-gray-500">Local Wi-Fi gateway subnet (e.g. 192.168.29.)</p>
                   </div>
@@ -484,7 +484,7 @@ export default function AdminConfig() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
+                  className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
                 >
                   {saving ? (
                     <>

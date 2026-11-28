@@ -219,7 +219,7 @@ export default function Dashboard() {
       <DashboardLayout>
         <div className="flex h-[70vh] items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <Loader size={36} className="animate-spin text-indigo-600" />
+            <Loader size={36} className="animate-spin text-seashore" />
             <p className="text-sm font-semibold text-slate-500">Loading your workspace...</p>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function Dashboard() {
       <div className="w-full max-w-6xl mx-auto space-y-6">
 
         {/* HERO / WELCOME BANNER */}
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] bg-gradient-to-r from-[#111827] via-[#1f2937] to-[#374151] p-6 sm:p-8 text-white shadow-xl">
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-6 sm:p-8 text-white shadow-xl">
           <div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/5 blur-xl pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5 sm:gap-4">
@@ -253,7 +253,7 @@ export default function Dashboard() {
                   />
                 ) : null}
                 {!getAvatarUrl(user?.avatarUrl) && (
-                  <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 text-lg sm:text-xl font-black text-white shadow-md border-2 border-white/20 transition-all group-hover:scale-105">
+                  <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#1A459D] via-[#2F61C8] to-[#5482DC] text-lg sm:text-xl font-black text-white shadow-md border-2 border-white/25 transition-all group-hover:scale-105">
                     {user?.name ? user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() : "U"}
                   </div>
                 )}
@@ -308,8 +308,8 @@ export default function Dashboard() {
               )}
 
               {isCheckedOut && (
-                <div className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500/20 text-indigo-300 px-4 py-2.5 text-xs font-bold backdrop-blur-md border border-indigo-400/30">
-                  <CheckCircle2 size={14} className="text-indigo-400" />
+                <div className="inline-flex items-center gap-2 rounded-2xl bg-white/15 text-blue-100 px-4 py-2.5 text-xs font-bold backdrop-blur-md border border-blue-200/30">
+                  <CheckCircle2 size={14} className="text-blue-200" />
                   Work Day Completed
                 </div>
               )}
@@ -657,7 +657,7 @@ export default function Dashboard() {
             </h3>
 
             <p className="mt-2 text-center text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Attendance punch is restricted to the company office network (<strong className="text-slate-900">{networkError.ssid || "HEXA_5G"}</strong>). Please connect to <strong className="text-indigo-600">{networkError.ssid || "HEXA_5G"}</strong> Wi-Fi to punch.
+              Attendance punch is restricted to the company office network (<strong className="text-slate-900">{networkError.ssid || "HEXA_5G"}</strong>). Please connect to <strong className="text-seashore">{networkError.ssid || "HEXA_5G"}</strong> Wi-Fi to punch.
             </p>
 
             <div className="my-5 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2.5 text-xs">
@@ -685,7 +685,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setNetworkError(null)}
-              className="w-full rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 text-sm transition-all shadow-lg shadow-slate-900/10 active:scale-[0.98]"
+              className="w-full rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] hover:from-[#15377E] hover:to-[#2455B8] text-white font-bold py-3.5 text-sm transition-all shadow-lg active:scale-[0.98]"
             >
               Understood
             </button>

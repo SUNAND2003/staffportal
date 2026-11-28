@@ -101,8 +101,8 @@ export default function AdminSidebar({
         className={`
           fixed inset-y-0 left-0 z-50
           flex h-screen w-72 flex-shrink-0 flex-col
-          border-r border-white/10
-          bg-black
+          border-r border-seashore-100
+          bg-white shadow-sm
           px-4 py-2
           overflow-y-auto
           transition-transform duration-300
@@ -116,10 +116,10 @@ export default function AdminSidebar({
 
         {/* MOBILE CLOSE */}
         <div className="flex items-center justify-between p-2 pb-0 md:hidden">
-          <span className="text-xs font-bold uppercase tracking-widest text-white/50">Admin Menu</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Admin Menu</span>
           <button
             onClick={() => setMobileOpen(false)}
-            className="rounded-xl bg-white/10 p-2 text-white hover:bg-white/20 active:scale-95 transition-all"
+            className="rounded-xl bg-seashore-50 p-2 text-[#1A459D] hover:bg-seashore-100 active:scale-95 transition-all"
             aria-label="Close menu"
           >
             <X size={20} />
@@ -127,28 +127,20 @@ export default function AdminSidebar({
         </div>
 
         {/* LOGO */}
-        <div style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: "8px 16px",
-          marginBottom: "20px",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-        }}>
+        <div className="mb-5 pb-4 pt-4 border-b border-seashore-100 flex justify-center">
           <img
             src={logo}
             alt="Seashore Logo"
             style={{
-              width: "180px",
+              width: "185px",
               height: "auto",
-              marginTop: "10px",
               objectFit: "contain",
             }}
           />
         </div>
 
         {/* MENU */}
-        <nav className="mt-2 flex flex-1 flex-col gap-3 px-4">
+        <nav className="mt-2 flex flex-1 flex-col gap-3 px-2">
 
           {menus.map((menu, index) => {
 
@@ -162,25 +154,25 @@ export default function AdminSidebar({
                 to={menu.path}
                 onClick={() => setMobileOpen(false)}
                 className={`
-                  flex items-center gap-4
+                  group flex items-center gap-4
                   rounded-2xl px-4 py-4
                   text-sm font-semibold
                   transition-all duration-300
                   ${
                     isActive
-                      ? "bg-white text-black"
-                      : "bg-white/5 text-white hover:bg-white hover:text-black"
+                      ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg font-bold"
+                      : "bg-slate-50 text-slate-700 hover:bg-seashore-50 hover:text-[#1A459D]"
                   }
                 `}
               >
 
                 <span
                   className={`
-                    flex h-10 w-10 items-center justify-center rounded-2xl
+                    flex h-10 w-10 items-center justify-center rounded-2xl transition-colors
                     ${
                       isActive
-                        ? "bg-black text-white"
-                        : "bg-white/10"
+                        ? "bg-white/20 text-white"
+                        : "bg-seashore-50 text-[#1A459D] group-hover:bg-seashore-100"
                     }
                   `}
                 >
@@ -198,14 +190,14 @@ export default function AdminSidebar({
         </nav>
 
         {/* PROFILE & LOGOUT */}
-        <div className="px-4 pb-4 flex flex-col gap-2">
-          <div className="mb-2 h-px bg-white/10" />
+        <div className="px-2 pb-4 pt-2 flex flex-col gap-2">
+          <div className="mb-2 h-px bg-seashore-100" />
 
           {/* ADMIN PROFILE PILL */}
           <Link
             to="/profile"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 hover:bg-white/10 transition-all border border-white/10 text-white group"
+            className="flex items-center gap-3 rounded-2xl bg-seashore-50/70 p-3 hover:bg-seashore-50 transition-all border border-seashore-100 text-slate-900 group"
             title="View Profile"
           >
             {getAvatarUrl(user?.avatarUrl) ? (
@@ -213,19 +205,19 @@ export default function AdminSidebar({
                 src={getAvatarUrl(user.avatarUrl)}
                 alt={user?.name || "Admin"}
                 onError={(e) => { e.currentTarget.style.display = "none"; }}
-                className="h-10 w-10 rounded-xl object-cover border border-white/20 shadow-sm"
+                className="h-10 w-10 rounded-xl object-cover border border-seashore-200 shadow-sm"
               />
             ) : null}
             {!getAvatarUrl(user?.avatarUrl) && (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 text-xs font-bold text-white shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-sm">
                 {user?.name ? user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() : "A"}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold leading-tight group-hover:text-amber-400 transition-colors">
+              <p className="truncate text-sm font-bold leading-tight text-slate-900 group-hover:text-[#1A459D] transition-colors">
                 {user?.name || "Administrator"}
               </p>
-              <p className="truncate text-xs text-white/50 capitalize mt-0.5">
+              <p className="truncate text-xs text-slate-500 capitalize mt-0.5">
                 {user?.role || "Admin"}
               </p>
             </div>

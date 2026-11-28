@@ -7,14 +7,14 @@ import { taskAPI, employeeAPI } from "../services/api";
 
 const STATUS_STYLES = {
   pending:     { label: "Pending",     cls: "bg-amber-100 text-amber-700"    },
-  in_progress: { label: "In Progress", cls: "bg-indigo-100 text-indigo-700"  },
+  in_progress: { label: "In Progress", cls: "bg-seashore-50 text-seashore"  },
   completed:   { label: "Completed",   cls: "bg-emerald-100 text-emerald-700"},
   on_hold:     { label: "On Hold",     cls: "bg-purple-100 text-purple-700"  },
 };
 
 const PRIORITY_STYLES = {
   high:   "bg-red-100 text-red-600 border border-red-200",
-  medium: "bg-indigo-100 text-indigo-700 border border-indigo-200",
+  medium: "bg-seashore-50 text-seashore border border-seashore-200",
   low:    "bg-slate-100 text-slate-600 border border-slate-200",
 };
 
@@ -50,7 +50,7 @@ function StatCard({ icon, label, value, bg }) {
 
 function Avatar({ name }) {
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-seashore-50 text-xs font-bold text-seashore border border-seashore-200">
       {initials(name)}
     </div>
   );
@@ -103,7 +103,7 @@ function TaskRow({ task, onEdit, onDelete, onStatusChange }) {
         <select
           value={normaliseStatus(task.status)}
           onChange={(e) => onStatusChange(task._id, e.target.value)}
-          className={`rounded-xl border border-gray-200 px-3 py-1.5 text-xs font-semibold outline-none focus:border-indigo-400 ${status.cls}`}
+          className={`rounded-xl border border-gray-200 px-3 py-1.5 text-xs font-semibold outline-none focus:border-[#1A459D] ${status.cls}`}
         >
           {Object.entries(STATUS_STYLES).map(([val, { label }]) => (
             <option key={val} value={val}>{label}</option>
@@ -120,7 +120,7 @@ function TaskRow({ task, onEdit, onDelete, onStatusChange }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onEdit(task)}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-600 transition-all hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600"
+            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-600 transition-all hover:border-seashore-300 hover:bg-seashore-50 hover:text-seashore"
           >
             Edit
           </button>
@@ -207,7 +207,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
           <div className="md:col-span-2">
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Task Title *</label>
             <input
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               placeholder="Enter task title"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -218,7 +218,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Description</label>
             <textarea
               rows={3}
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               placeholder="Task details..."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -228,7 +228,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
           <div className="md:col-span-2">
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Assign To *</label>
             <select
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               value={form.assignedTo}
               onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
             >
@@ -244,7 +244,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
           <div>
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Priority</label>
             <select
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               value={form.priority}
               onChange={(e) => setForm({ ...form, priority: e.target.value })}
             >
@@ -257,7 +257,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
           <div>
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Status</label>
             <select
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
             >
@@ -271,7 +271,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
             <label className="mb-1.5 block text-sm font-semibold text-gray-600">Due Date *</label>
             <input
               type="date"
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+              className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               value={form.dueDate}
               onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
             />
@@ -286,7 +286,7 @@ function TaskModal({ task, employees, onClose, onSaved }) {
           <button
             onClick={handleSave}
             disabled={submitting}
-            className="flex-1 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl disabled:opacity-60"
+            className="flex-1 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl disabled:opacity-60"
           >
             {submitting ? "Saving…" : isEdit ? "Save Changes" : "Create Task"}
           </button>
@@ -397,13 +397,13 @@ export default function AdminTasks() {
 
   return (
     // ✅ Use same layout pattern as AdminPanel — AdminSidebar directly, no DashboardLayout
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* MOBILE HEADER */}
-        <div className="sticky top-0 z-30 flex items-center justify-between bg-black px-6 py-4 shadow-2xl md:hidden">
+        <div className="sticky top-0 z-30 flex items-center justify-between bg-gradient-to-r from-[#0B1F4D] to-[#1A459D] px-6 py-4 shadow-2xl md:hidden">
           <button onClick={() => setMobileOpen(true)} className="text-white">
             <Menu size={24} />
           </button>
@@ -414,15 +414,15 @@ export default function AdminTasks() {
         <div className="p-4 md:p-6">
 
           {/* HEADER */}
-          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] via-[#1f2937] to-[#374151] p-8 text-white shadow-2xl">
+          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-5">
               <div>
                 <h1 className="text-3xl font-black md:text-4xl">Task Management</h1>
-                <p className="mt-2 text-white/70">Create, assign and track all employee tasks</p>
+                <p className="mt-2 text-blue-100/80">Create, assign and track all employee tasks</p>
               </div>
               <button
                 onClick={() => { setEditTask(null); setShowModal(true); }}
-                className="flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-gray-900 shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl"
+                className="flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-[#1A459D] shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl"
               >
                 + New Task
               </button>
@@ -433,7 +433,7 @@ export default function AdminTasks() {
           <div className="mb-6 sm:mb-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
             <StatCard icon="📋" label="Total"       value={total}      bg="bg-slate-100"   />
             <StatCard icon="🕒" label="Pending"     value={pending}    bg="bg-amber-100"   />
-            <StatCard icon="⚡" label="In Progress" value={inProgress} bg="bg-indigo-100"  />
+            <StatCard icon="⚡" label="In Progress" value={inProgress} bg="bg-seashore-50"  />
             <StatCard icon="✅" label="Completed"   value={completed}  bg="bg-emerald-100" />
             {overdue > 0 && (
               <StatCard icon="⚠️" label="Overdue"   value={overdue}    bg="bg-red-100"     />
@@ -448,7 +448,7 @@ export default function AdminTasks() {
                 type="text" value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tasks, employees…"
-                className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-indigo-400 focus:bg-white"
+                className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1A459D] focus:bg-white"
               />
             </div>
 
@@ -457,7 +457,7 @@ export default function AdminTasks() {
                 <button key={val} onClick={() => setFilterStatus(val)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     filterStatus === val
-                      ? "bg-[#111827] text-white shadow"
+                      ? "bg-[#1A459D] text-white shadow"
                       : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
                   }`}>{label}</button>
               ))}
@@ -468,7 +468,7 @@ export default function AdminTasks() {
                 <button key={val} onClick={() => setFilterPriority(val)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     filterPriority === val
-                      ? "bg-[#111827] text-white shadow"
+                      ? "bg-[#1A459D] text-white shadow"
                       : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
                   }`}>{label}</button>
               ))}

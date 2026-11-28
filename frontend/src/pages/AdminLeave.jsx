@@ -100,14 +100,14 @@ export default function AdminLeave() {
       : leaves.filter((l) => getStatus(l) === filter);
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
 
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* HEADER */}
-        <div className="relative overflow-hidden bg-black border-b border-zinc-800 px-6 py-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] border-b border-[#2F61C8]/30 px-6 py-5 shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button className="text-white md:hidden" onClick={() => setMobileOpen(true)}>
@@ -133,7 +133,7 @@ export default function AdminLeave() {
                   />
                 ) : null}
                 {!getAvatarUrl(user?.avatarUrl) && (
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#111827] shadow-lg">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#1A459D] shadow-lg">
                     {user?.name?.[0] || "A"}
                   </div>
                 )}
@@ -172,8 +172,8 @@ export default function AdminLeave() {
                 onClick={() => setFilter(f)}
                 className={`rounded-2xl px-5 py-3 text-sm font-bold transition-all duration-300 ${
                   filter === f
-                    ? "bg-gradient-to-r from-[#111827] to-[#374151] text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
+                    ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg"
+                    : "border border-gray-200 bg-white text-gray-600 hover:bg-seashore-50"
                 }`}
               >
                 {f}

@@ -84,7 +84,7 @@ function StatCard({ icon: Icon, label, value, color }) {
 function ProgressBar({ pct }) {
   return (
     <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
-      <div className="h-full rounded-full bg-gradient-to-r from-[#111827] to-[#4b5563] transition-all duration-500" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] transition-all duration-500" style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -215,14 +215,14 @@ export default function AdminWorkTrack() {
   });
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
 
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* HEADER */}
-        <div className="relative overflow-hidden bg-black border-b border-zinc-800 px-6 py-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] border-b border-[#2F61C8]/30 px-6 py-5 shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button className="text-white md:hidden" onClick={() => setMobileOpen(true)}>
@@ -248,7 +248,7 @@ export default function AdminWorkTrack() {
                   />
                 ) : null}
                 {!getAvatarUrl(user?.avatarUrl) && (
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#111827] shadow-lg">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#1A459D] shadow-lg">
                     {user?.name?.[0] || "A"}
                   </div>
                 )}
@@ -276,7 +276,7 @@ export default function AdminWorkTrack() {
           </div>
 
           {/* TOTAL TIME */}
-          <div className="mb-6 sm:mb-8 rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#111827] to-[#374151] p-5 sm:p-6 text-white shadow-xl">
+          <div className="mb-6 sm:mb-8 rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-5 sm:p-6 text-white shadow-xl">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-white/10 shrink-0">
                 <Clock3 size={24} />
@@ -296,7 +296,7 @@ export default function AdminWorkTrack() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tasks, descriptions, employees..."
-                className="w-full sm:flex-1 min-w-[200px] rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                className="w-full sm:flex-1 min-w-[200px] rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
               />
 
               {/* EMPLOYEE FILTER DROPDOWN */}
@@ -305,7 +305,7 @@ export default function AdminWorkTrack() {
                 <select
                   value={selectedEmployee}
                   onChange={(e) => setSelectedEmployee(e.target.value)}
-                  className="w-full sm:w-auto rounded-2xl border border-gray-200 bg-gray-50 px-3.5 py-3 text-xs font-bold text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg cursor-pointer"
+                  className="w-full sm:w-auto rounded-2xl border border-gray-200 bg-gray-50 px-3.5 py-3 text-xs font-bold text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg cursor-pointer"
                 >
                   <option value="All">All Employees ({employees.length})</option>
                   {employees.map((emp) => (
@@ -323,7 +323,7 @@ export default function AdminWorkTrack() {
                     onClick={() => setFilter(f)}
                     className={`rounded-full px-3.5 sm:px-4 py-2 text-xs font-bold transition-all duration-300 ${
                       filter === f
-                        ? "bg-gradient-to-r from-[#111827] to-[#374151] text-white shadow-lg"
+                        ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg"
                         : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
                     }`}
                   >
@@ -357,8 +357,8 @@ export default function AdminWorkTrack() {
 
                       <div className="flex-1">
                         {/* PROMINENT EMPLOYEE BADGE (WHICH EMPLOYEE) */}
-                        <div className="mb-3.5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-slate-50 to-white px-3.5 py-2 w-fit shadow-xs">
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111827] text-[11px] font-black text-white shadow-sm ring-2 ring-indigo-200">
+                        <div className="mb-3.5 flex flex-wrap items-center gap-2.5 rounded-2xl border border-seashore-200 bg-gradient-to-r from-seashore-50 via-slate-50 to-white px-3.5 py-2 w-fit shadow-xs">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1A459D] text-[11px] font-black text-white shadow-sm ring-2 ring-seashore-200">
                             {emp.name?.[0]?.toUpperCase() || "E"}
                           </div>
                           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -372,7 +372,7 @@ export default function AdminWorkTrack() {
                               </span>
                             )}
                             {emp.employeeId && (
-                              <span className="rounded-lg bg-indigo-100/90 border border-indigo-200 px-2 py-0.5 text-[10px] font-mono font-bold text-indigo-800">
+                              <span className="rounded-lg bg-seashore-50 border border-seashore-200 px-2 py-0.5 text-[10px] font-mono font-bold text-seashore-800">
                                 ID: {emp.employeeId}
                               </span>
                             )}
@@ -388,7 +388,7 @@ export default function AdminWorkTrack() {
                         )}
                         <div className="flex flex-wrap items-center gap-2">
                           {(task.startTime || task.startedAt) && (
-                            <span className="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 border border-indigo-100">
+                            <span className="rounded-xl bg-seashore-50 px-3 py-1.5 text-xs font-semibold text-seashore border border-seashore-200">
                               Start: {new Date(task.startTime || task.startedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                           )}

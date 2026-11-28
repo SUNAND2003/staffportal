@@ -135,19 +135,19 @@ export default function AdminPanel() {
   const handleLogout = async () => { await logout(); navigate("/login", { replace: true }); };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* HEADER */}
-        <div className="relative overflow-hidden bg-black px-4 sm:px-6 py-4 sm:py-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] px-4 sm:px-6 py-4 sm:py-5 shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3 sm:gap-4">
               <button className="text-white md:hidden p-2 rounded-xl bg-white/10 active:scale-95 transition-all" onClick={() => setMobileOpen(true)} aria-label="Open menu">
                 <Menu size={20} />
               </button>
               <div className="md:hidden">
-                <h1 className="text-base font-black text-white leading-none tracking-wider">HEXA ADMIN</h1>
+                <h1 className="text-base font-black text-white leading-none tracking-wider">SEASHORE ADMIN</h1>
                 <span className="font-mono text-[11px] text-emerald-400 font-bold">
                   {now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                 </span>
@@ -279,7 +279,7 @@ export default function AdminPanel() {
               <div className="flex flex-wrap gap-2">
                 {["All", "Present", "Late", "Absent", "On Leave"].map((status) => (
                   <button key={status} onClick={() => setFilterStatus(status)}
-                    className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${filterStatus === status ? "bg-gradient-to-r from-[#111827] to-[#374151] text-white shadow-lg" : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"}`}>
+                    className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${filterStatus === status ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg" : "border border-gray-200 bg-white text-gray-600 hover:bg-seashore-50"}`}>
                     {status}
                   </button>
                 ))}
@@ -299,12 +299,12 @@ export default function AdminPanel() {
                     <div key={i} className="p-4 space-y-3 bg-white">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#111827] to-[#374151] text-xs font-bold text-white shadow-md">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-md">
                             {r.name?.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?"}
                           </div>
                           <span className="text-sm font-bold text-gray-900 truncate">{r.name}</span>
                         </div>
-                        <span className="rounded-xl bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700 shrink-0">
+                        <span className="rounded-xl bg-seashore-50 px-2.5 py-1 text-xs font-bold text-seashore border border-seashore-200 shrink-0">
                           {r.id || "—"}
                         </span>
                       </div>
@@ -320,7 +320,7 @@ export default function AdminPanel() {
                         </div>
                         <div>
                           <span className="text-[10px] text-gray-400 font-bold block uppercase">Hours</span>
-                          <span className="font-bold text-indigo-600">{r.hours}</span>
+                          <span className="font-bold text-seashore">{r.hours}</span>
                         </div>
                       </div>
 
@@ -357,13 +357,13 @@ export default function AdminPanel() {
                       <tr key={i} className="transition-all hover:bg-slate-50">
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#111827] to-[#374151] text-xs font-bold text-white shadow-md">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-md">
                               {r.name?.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?"}
                             </div>
                             <span className="text-sm font-bold text-gray-900">{r.name}</span>
                           </div>
                         </td>
-                        <td className="px-5 py-4"><span className="rounded-xl bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">{r.id || "—"}</span></td>
+                        <td className="px-5 py-4"><span className="rounded-xl bg-seashore-50 px-3 py-1 text-xs font-bold text-seashore border border-seashore-200">{r.id || "—"}</span></td>
                         <td className="px-5 py-4 text-sm font-semibold text-gray-700">{r.checkIn}</td>
                         <td className="px-5 py-4 text-sm font-semibold text-gray-700">{r.checkOut}</td>
                         <td className="px-5 py-4"><span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-gray-700">{r.hours}</span></td>

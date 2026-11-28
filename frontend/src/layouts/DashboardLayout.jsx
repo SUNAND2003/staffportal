@@ -19,14 +19,14 @@ export default function DashboardLayout({ children }) {
     : "U";
 
   return (
-    <div className="flex min-h-screen w-full bg-slate-100">
+    <div className="flex min-h-screen w-full bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
       {/* Sidebar */}
       <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
       {/* Main */}
       <main className="flex-1 min-w-0 w-full flex flex-col">
         {/* Mobile Header */}
-        <header className="md:hidden bg-slate-900 border-b border-white/10 px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-md">
+        <header className="md:hidden bg-gradient-to-r from-[#0B1F4D] to-[#1A459D] border-b border-white/15 px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-md">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
@@ -36,8 +36,8 @@ export default function DashboardLayout({ children }) {
               <Menu size={20} />
             </button>
             <div>
-              <h1 className="text-lg font-black tracking-wider text-white">HEXA</h1>
-              <p className="text-[10px] uppercase tracking-widest text-white/50 -mt-0.5">Staff Portal</p>
+              <h1 className="text-lg font-black tracking-wider text-white">SEASHORE</h1>
+              <p className="text-[10px] uppercase tracking-widest text-blue-200/80 -mt-0.5">Staff Portal</p>
             </div>
           </div>
 
@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }) {
               />
             ) : null}
             {!getAvatarUrl(user?.avatarUrl) && (
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#1A459D] to-[#2F61C8] flex items-center justify-center text-white text-xs font-bold shadow-sm">
                 {initials}
               </div>
             )}

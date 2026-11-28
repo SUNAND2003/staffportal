@@ -217,7 +217,7 @@ export default function AdminStaff() {
   const inactiveCount = employees.filter((s) => s.status !== "active").length;
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
 
       {/* SIDEBAR */}
       <AdminSidebar
@@ -229,7 +229,7 @@ export default function AdminStaff() {
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* HEADER */}
-        <div className="relative overflow-hidden bg-black border-b border-zinc-800 px-6 py-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] border-b border-[#2F61C8]/30 px-6 py-5 shadow-2xl">
           <div className="flex items-center justify-between">
 
             {/* LEFT */}
@@ -259,7 +259,7 @@ export default function AdminStaff() {
                   />
                 ) : null}
                 {!getAvatarUrl(user?.avatarUrl) && (
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#111827] shadow-lg">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#1A459D] shadow-lg">
                     {user?.name?.[0] || "A"}
                   </div>
                 )}
@@ -295,7 +295,7 @@ export default function AdminStaff() {
                 setFormError("");
                 setFormSuccess("");
               }}
-              className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-5 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
+              className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-5 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
             >
               {showForm ? <X size={16} /> : <Plus size={16} />}
               {showForm ? "Cancel" : "New Employee"}
@@ -410,7 +410,7 @@ export default function AdminStaff() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
+                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
                   >
                     {loading ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -474,7 +474,7 @@ export default function AdminStaff() {
                           />
                         ) : null}
                         {!getAvatarUrl(s.avatarUrl) && (
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] text-xs font-bold text-white shadow-md">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-md">
                             {s.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
                           </div>
                         )}
@@ -483,7 +483,7 @@ export default function AdminStaff() {
                           <p className="text-xs text-gray-500 truncate">{s.department || "No Department"}</p>
                         </div>
                       </div>
-                      <span className="rounded-xl bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700 shrink-0">
+                      <span className="rounded-xl bg-seashore-50 px-2.5 py-1 text-xs font-bold text-seashore border border-seashore-200 shrink-0">
                         {s.employeeId}
                       </span>
                     </div>
@@ -590,7 +590,7 @@ export default function AdminStaff() {
                       className="transition-all duration-300 hover:bg-slate-50"
                     >
                       <td className="px-5 py-4">
-                        <span className="rounded-xl bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">
+                        <span className="rounded-xl bg-seashore-50 px-3 py-1 text-xs font-bold text-seashore border border-seashore-200">
                           {s.employeeId}
                         </span>
                       </td>
@@ -605,7 +605,7 @@ export default function AdminStaff() {
                             />
                           ) : null}
                           {!getAvatarUrl(s.avatarUrl) && (
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#111827] to-[#374151] text-xs font-bold text-white shadow-md">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-md">
                               {s.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
                             </div>
                           )}
@@ -727,7 +727,7 @@ export default function AdminStaff() {
                   <button
                     type="submit"
                     disabled={resetLoading}
-                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
+                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70"
                   >
                     {resetLoading ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />

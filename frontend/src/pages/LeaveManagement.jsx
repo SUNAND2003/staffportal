@@ -151,10 +151,10 @@ export default function LeaveManagement() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 md:p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] p-4 md:p-6">
 
         {/* HEADER */}
-        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] to-[#374151] p-8 text-white shadow-2xl">
+        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-white/10 backdrop-blur-md">
               <CalendarDays size={30} />
@@ -193,14 +193,14 @@ export default function LeaveManagement() {
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
             >
               {Object.keys(TYPE_MAP).map((t) => <option key={t}>{t}</option>)}
             </select>
             <input type="date" value={from} onChange={(e) => setFrom(e.target.value)}
-              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg" />
+              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg" />
             <input type="date" value={to} onChange={(e) => setTo(e.target.value)}
-              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg" />
+              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg" />
           </div>
 
           <textarea
@@ -208,12 +208,12 @@ export default function LeaveManagement() {
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             rows={4}
-            className="mt-4 w-full rounded-3xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+            className="mt-4 w-full rounded-3xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
           />
 
           <button
             onClick={addLeave}
-            className="mt-5 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
+            className="mt-5 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
           >
             <Plus size={18} />
             Submit Leave Request

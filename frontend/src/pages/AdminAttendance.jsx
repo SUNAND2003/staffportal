@@ -338,12 +338,12 @@ useEffect(() => {
         .feed-box::-webkit-scrollbar-thumb { background:#3f3f46; border-radius:999px; }
       `}</style>
 
-      <div className="flex min-h-screen bg-white">
+      <div className="flex min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA]">
         <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
         <div className="flex min-w-0 flex-1 flex-col">
           {/* HEADER */}
-          <div className="relative overflow-hidden bg-black border-b border-zinc-800 px-6 py-5 shadow-2xl">
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1F4D] via-[#13347D] to-[#1A459D] border-b border-[#2F61C8]/30 px-6 py-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button className="text-white md:hidden" onClick={() => setMobileOpen(true)}><Menu size={24} /></button>
@@ -377,7 +377,7 @@ useEffect(() => {
                     />
                   ) : null}
                   {!getAvatarUrl(user?.avatarUrl) && (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#111827] shadow-lg">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-[#1A459D] shadow-lg">
                       {user?.name?.[0] || "A"}
                     </div>
                   )}
@@ -404,12 +404,12 @@ useEffect(() => {
                     <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search employee..."
-                      className="w-full rounded-2xl border border-gray-200 bg-slate-100 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition-all focus:border-[#111827] focus:bg-white placeholder-gray-400" />
+                      className="w-full rounded-2xl border border-gray-200 bg-slate-100 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition-all focus:border-[#1A459D] focus:bg-white placeholder-gray-400" />
                   </div>
                   <button
                     onClick={handleExportCSV}
                     disabled={exporting || filtered.length === 0}
-                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <Download size={16} />
                     {exporting ? "Exporting..." : "Export CSV"}
@@ -431,7 +431,7 @@ useEffect(() => {
                       <div key={r.id ?? i} className="p-4 space-y-3 bg-white">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
-                            <div className="h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                            <div className="h-10 w-10 rounded-full bg-[#1A459D] text-white flex items-center justify-center text-xs font-bold shrink-0">
                               {r.name?.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "E"}
                             </div>
                             <div className="min-w-0">
@@ -439,7 +439,7 @@ useEffect(() => {
                               <p className="text-xs text-gray-500 truncate">{r.department || "Staff"}</p>
                             </div>
                           </div>
-                          <span className="rounded-xl bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700 border border-indigo-200">
+                          <span className="rounded-xl bg-seashore-50 px-2.5 py-1 text-xs font-bold text-seashore border border-seashore-200">
                             {r.id}
                           </span>
                         </div>
@@ -455,7 +455,7 @@ useEffect(() => {
                           </div>
                           <div>
                             <span className="text-[10px] text-gray-400 font-bold block uppercase">Hours</span>
-                            <span className="font-bold text-indigo-600">{r.hours}</span>
+                            <span className="font-bold text-seashore">{r.hours}</span>
                           </div>
                         </div>
 
@@ -494,7 +494,7 @@ useEffect(() => {
                       <tbody>
                         {filtered.map((r, i) => (
                           <tr key={r.id ?? i} className="border-b border-gray-50 transition-all hover:bg-slate-50">
-                            <td className="px-5 py-4"><span className="rounded-xl bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700 border border-indigo-200">{r.id}</span></td>
+                            <td className="px-5 py-4"><span className="rounded-xl bg-seashore-50 px-3 py-1 text-xs font-bold text-seashore border border-seashore-200">{r.id}</span></td>
                             <td className="px-5 py-4">
                               <div className="flex items-center gap-3">
                                 <img src={`https://i.pravatar.cc/40?img=${r.avatar || 20}`} alt="" className="h-9 w-9 rounded-full border border-gray-200" />
@@ -536,7 +536,7 @@ useEffect(() => {
               <div className="flex items-center justify-between border-b border-gray-200 px-6 py-5">
                 <div className="flex items-center gap-4">
                   <div className="relative">
-                    <Radio size={20} className="text-indigo-700" />
+                    <Radio size={20} className="text-seashore" />
                     <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 animate-pulse" />
                   </div>
                   <div>
@@ -546,7 +546,7 @@ useEffect(() => {
                 </div>
                 <div className="flex items-center gap-2">
                   {newCount > 0 && (
-                    <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold text-white">+{newCount} new</span>
+                    <span className="rounded-full bg-[#1A459D] px-3 py-1 text-xs font-bold text-white">+{newCount} new</span>
                   )}
                   <span className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-100 px-4 py-2 text-xs font-bold text-emerald-700">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Live
@@ -571,7 +571,7 @@ useEffect(() => {
                       
                       <div className="flex flex-col min-w-0 flex-1">
                         <span className="text-xs sm:text-sm font-bold text-gray-900 truncate">{item.employeeName || "Employee"}</span>
-                        <span className="text-[10px] sm:text-xs text-indigo-600 font-semibold">{item.employeeId || "—"}</span>
+                        <span className="text-[10px] sm:text-xs text-seashore font-semibold">{item.employeeId || "—"}</span>
                       </div>
 
                       <div className="text-right shrink-0">
@@ -606,8 +606,8 @@ useEffect(() => {
                         onClick={() => { setExportMode(key); setSelectedEmployee(null); setEmpSearch(""); }}
                         className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all ${
                           exportMode === key
-                            ? "bg-gray-900 text-white border-gray-900 shadow-sm"
-                            : "bg-white text-gray-600 border-gray-200 hover:bg-slate-50"
+                            ? "bg-[#1A459D] text-white border-[#1A459D] shadow-sm"
+                            : "bg-white text-gray-600 border-gray-200 hover:bg-seashore-50"
                         }`}
                       >
                         {label}
@@ -624,7 +624,7 @@ useEffect(() => {
                         type="month"
                         value={exportMonth}
                         onChange={(e) => setExportMonth(e.target.value)}
-                        className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#111827] focus:bg-white"
+                        className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#1A459D] focus:bg-white"
                       />
                       <Calendar size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" />
                     </div>
@@ -641,7 +641,7 @@ useEffect(() => {
                           value={punchExportDate}
                           max={punchExportEndDate}
                           onChange={(e) => setPunchExportDate(e.target.value)}
-                          className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#111827] focus:bg-white"
+                          className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#1A459D] focus:bg-white"
                         />
                         <Calendar size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" />
                       </div>
@@ -655,7 +655,7 @@ useEffect(() => {
                           value={punchExportEndDate}
                           min={punchExportDate}
                           onChange={(e) => setPunchExportEndDate(e.target.value)}
-                          className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#111827] focus:bg-white"
+                          className="rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-4 pr-10 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#1A459D] focus:bg-white"
                         />
                         <Calendar size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" />
                       </div>
@@ -679,7 +679,7 @@ useEffect(() => {
                       }}
                       onFocus={() => setEmpDropOpen(true)}
                       placeholder="All Employees"
-                      className="w-full min-w-[220px] rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-10 pr-9 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#111827] focus:bg-white placeholder-gray-400"
+                      className="w-full min-w-[220px] rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-10 pr-9 text-sm font-semibold text-gray-800 outline-none transition-all focus:border-[#1A459D] focus:bg-white placeholder-gray-400"
                     />
                     {(selectedEmployee || empSearch) && (
                       <button
@@ -714,9 +714,9 @@ useEffect(() => {
                               type="button"
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => { setSelectedEmployee(e); setEmpSearch(""); setEmpDropOpen(false); }}
-                              className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 ${selectedEmployee?.id === e.id ? "font-bold text-gray-900 bg-indigo-50" : "text-gray-700"}`}
+                              className={`flex w-full items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-seashore-50/50 ${selectedEmployee?.id === e.id ? "font-bold text-gray-900 bg-seashore-50" : "text-gray-700"}`}
                             >
-                              <span className="rounded-lg bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-700 border border-indigo-200 shrink-0">{e.id}</span>
+                              <span className="rounded-lg bg-seashore-50 px-2 py-0.5 text-[10px] font-bold text-seashore border border-seashore-200 shrink-0">{e.id}</span>
                               <span className="truncate">{e.name}</span>
                             </button>
                           ))}
@@ -729,7 +729,7 @@ useEffect(() => {
                 <button
                   onClick={handleExportPunchLog}
                   disabled={exportingPunch}
-                  className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-7 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-7 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                 >
                   <Download size={16} />
                   {exportingPunch

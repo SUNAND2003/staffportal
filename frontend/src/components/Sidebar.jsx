@@ -57,7 +57,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
         className={`
           fixed inset-y-0 left-0 z-50
           flex h-screen w-72 flex-shrink-0 flex-col
-          border-r border-white/10 bg-black
+          border-r border-seashore-100 bg-white shadow-sm
           px-4 py-4
           overflow-y-auto
           transition-transform duration-300
@@ -65,23 +65,19 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
         `}
       >
         <div className="flex items-center justify-between pb-2 md:hidden">
-          <span className="text-xs font-bold uppercase tracking-widest text-white/50">Navigation</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Navigation</span>
           <button
             onClick={() => setMobileOpen(false)}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all"
+            className="p-2 rounded-xl bg-seashore-50 hover:bg-seashore-100 active:scale-95 text-[#1A459D] transition-all"
             aria-label="Close menu"
           >
             <X size={20} />
           </button>
         </div>
 
-        <div style={{
-          display: "flex", justifyContent: "center", alignItems: "center",
-          padding: "8px 16px", marginBottom: "20px",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-        }}>
+        <div className="mb-5 pb-4 pt-2 border-b border-seashore-100 flex justify-center">
           <img src={logo} alt="Seashore Logo" style={{
-            width: "180px", height: "auto", marginTop: "10px",
+            width: "185px", height: "auto",
             objectFit: "contain",
           }} />
         </div>
@@ -98,8 +94,8 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                   flex items-center gap-4 rounded-2xl px-4 py-4
                   text-[15px] font-semibold transition-all duration-300
                   ${active
-                    ? "bg-white text-black"
-                    : "bg-white/5 text-white hover:bg-white hover:text-black"
+                    ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg font-bold"
+                    : "bg-slate-50 text-slate-700 hover:bg-seashore-50 hover:text-[#1A459D]"
                   }
                 `}
               >
@@ -110,12 +106,12 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           })}
         </nav>
 
-        <div className="border-t border-white/10 pt-3 flex flex-col gap-2">
+        <div className="border-t border-seashore-100 pt-3 flex flex-col gap-2">
           {/* USER PROFILE PILL */}
           <Link
             to="/profile"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 hover:bg-white/10 transition-all border border-white/10 text-white group"
+            className="flex items-center gap-3 rounded-2xl bg-seashore-50/70 p-3 hover:bg-seashore-50 transition-all border border-seashore-100 text-slate-900 group"
             title="View Profile"
           >
             {getAvatarUrl(user?.avatarUrl) ? (
@@ -123,19 +119,19 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                 src={getAvatarUrl(user.avatarUrl)}
                 alt={user?.name || "Avatar"}
                 onError={(e) => { e.currentTarget.style.display = "none"; }}
-                className="h-10 w-10 rounded-xl object-cover border border-white/20 shadow-sm"
+                className="h-10 w-10 rounded-xl object-cover border border-seashore-200 shadow-sm"
               />
             ) : null}
             {!getAvatarUrl(user?.avatarUrl) && (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 text-xs font-bold text-white shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white shadow-sm">
                 {user?.name ? user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() : "U"}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold leading-tight group-hover:text-emerald-400 transition-colors">
+              <p className="truncate text-sm font-bold leading-tight text-slate-900 group-hover:text-[#1A459D] transition-colors">
                 {user?.name || "Employee"}
               </p>
-              <p className="truncate text-xs text-white/50 capitalize mt-0.5">
+              <p className="truncate text-xs text-slate-500 capitalize mt-0.5">
                 {user?.designation || user?.department || user?.role || "Staff"}
               </p>
             </div>

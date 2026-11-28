@@ -141,7 +141,7 @@ function StatCard({ label, value, sub, icon: Icon, bg, accent }) {
         <div className="mt-4">
           <div className="h-1.5 w-full rounded-full bg-gray-100">
             <div
-              className="h-1.5 rounded-full bg-gradient-to-r from-[#111827] to-[#374151] transition-all duration-700"
+              className="h-1.5 rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] transition-all duration-700"
               style={{ width: `${Math.min(100, accent)}%` }}
             />
           </div>
@@ -153,7 +153,7 @@ function StatCard({ label, value, sub, icon: Icon, bg, accent }) {
 
 function Avatar({ name }) {
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-indigo-100 text-xs font-bold text-indigo-700">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-seashore-50 text-xs font-bold text-seashore">
       {initials(name)}
     </div>
   );
@@ -285,7 +285,7 @@ function EmployeeReportView({ filterType, startDate, endDate }) {
       value: `${report.totalHours}h`,
       sub: `avg ${report.avgHours}h/day`,
       icon: Clock,
-      bg: "bg-indigo-100 text-indigo-600",
+      bg: "bg-seashore-50 text-seashore",
       accent: Math.min(100, (report.avgHours / 8) * 100),
     },
     {
@@ -341,11 +341,11 @@ function EmployeeReportView({ filterType, startDate, endDate }) {
               <h3 className="text-lg font-black text-gray-900">Weekly Hours</h3>
               <p className="text-sm text-gray-400">Average work hours by day of week</p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-seashore-50 text-seashore">
               <BarChart2 size={18} />
             </div>
           </div>
-          <BarChart data={weekBarData} maxVal={10} color="bg-indigo-500" />
+          <BarChart data={weekBarData} maxVal={10} color="bg-[#2F61C8]" />
           <div className="mt-3 flex items-center justify-between text-xs text-gray-400">
             <span>0h</span>
             <span className="font-semibold text-gray-600">Target: 8h/day</span>
@@ -492,7 +492,7 @@ function EmployeeReportView({ filterType, startDate, endDate }) {
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 w-24 rounded-full bg-gray-100">
                           <div
-                            className="h-1.5 rounded-full bg-indigo-500"
+                            className="h-1.5 rounded-full bg-[#2F61C8]"
                             style={{ width: `${Math.min(100, (d.hours / 10) * 100)}%` }}
                           />
                         </div>
@@ -601,7 +601,7 @@ function AdminReportView({ filterType, startDate, endDate }) {
   });
 
   const statCards = [
-    { label: "Total Employees", value: stats.totalEmployees, sub: "",                                icon: Users,     bg: "bg-indigo-100 text-indigo-600"   },
+    { label: "Total Employees", value: stats.totalEmployees, sub: "",                                icon: Users,     bg: "bg-seashore-50 text-seashore"   },
     { label: "Present Today",   value: stats.todayPresent,   sub: `${stats.todayOnBreak} on break`, icon: UserCheck, bg: "bg-emerald-100 text-emerald-600" },
     { label: "Absent Today",    value: stats.todayAbsent,    sub: "",                                icon: Activity,  bg: "bg-red-100 text-red-600"         },
     { label: "Pending Leaves",  value: stats.pendingLeaves,  sub: `${stats.openTasks} open tasks`,  icon: Clock3,    bg: "bg-amber-100 text-amber-600"     },
@@ -679,7 +679,7 @@ function AdminReportView({ filterType, startDate, endDate }) {
           <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
             <div className="flex items-center gap-4">
               <div className="relative">
-                <Radio size={22} className="text-indigo-500" />
+                <Radio size={22} className="text-seashore" />
                 <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 animate-pulse" />
               </div>
               <div>
@@ -689,7 +689,7 @@ function AdminReportView({ filterType, startDate, endDate }) {
             </div>
             <div className="flex items-center gap-3">
               {lastSeen > 0 && (
-                <button onClick={() => setLastSeen(0)} className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-700">+{lastSeen} new</button>
+                <button onClick={() => setLastSeen(0)} className="rounded-full bg-[#1A459D] px-3 py-1 text-xs font-bold text-white hover:bg-[#15377E]">+{lastSeen} new</button>
               )}
               <span className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-100 px-4 py-2 text-xs font-bold text-emerald-700">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Live
@@ -743,9 +743,9 @@ function AdminReportView({ filterType, startDate, endDate }) {
             <div className="relative w-full lg:w-80">
               <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, ID, department…"
-                className="w-full rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition-all focus:border-[#111827] focus:bg-white focus:shadow-lg" />
+                className="w-full rounded-2xl border border-gray-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition-all focus:border-[#1A459D] focus:bg-white focus:shadow-lg" />
             </div>
-            <button onClick={handleExport} className="flex items-center gap-2 rounded-2xl bg-gray-900 px-5 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl whitespace-nowrap">
+            <button onClick={handleExport} className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-5 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl whitespace-nowrap">
               <Download size={14} /> Export CSV
             </button>
           </div>
@@ -768,7 +768,7 @@ function AdminReportView({ filterType, startDate, endDate }) {
                 filtered.map((r, i) => (
                   <tr key={`${r.id}-${i}`} className="border-b border-gray-50 transition-all hover:bg-slate-50">
                     <td className="px-5 py-4 text-sm font-semibold text-gray-700">{r.date || "—"}</td>
-                    <td className="px-5 py-4"><span className="rounded-xl bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">{r.id}</span></td>
+                    <td className="px-5 py-4"><span className="rounded-xl bg-seashore-50 px-3 py-1 text-xs font-bold text-seashore border border-seashore-200">{r.id}</span></td>
                     <td className="px-5 py-4"><div className="flex items-center gap-3"><Avatar name={r.name} /><span className="font-semibold text-gray-900">{r.name}</span></div></td>
                     <td className="px-5 py-4 text-gray-500">{r.department}</td>
                     <td className="px-5 py-4 font-semibold text-gray-700">{r.checkIn}</td>
@@ -797,10 +797,10 @@ export default function Reports() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 md:p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] p-4 md:p-6">
 
         {/* HEADER */}
-        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] via-[#1f2937] to-[#374151] p-8 text-white shadow-2xl">
+        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
             <div>
               <h1 className="text-3xl font-black md:text-4xl">

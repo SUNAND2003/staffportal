@@ -235,10 +235,10 @@ const loadPunchHistory = async () => {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 md:p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] p-4 md:p-6">
 
         {/* HEADER */}
-        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] via-[#1f2937] to-[#374151] p-8 text-white shadow-2xl">
+        <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
             <div>
               <h1 className="text-3xl font-black md:text-4xl">My Attendance</h1>

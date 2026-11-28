@@ -10,7 +10,7 @@ export default function AttendanceCard() {
 
       <div className="text-center">
 
-        <h1 className="text-5xl md:text-6xl font-bold text-indigo-600">
+        <h1 className="text-5xl md:text-6xl font-bold text-seashore">
           08:24:12
         </h1>
 

@@ -68,7 +68,7 @@ function TaskCard({ task, onStart, onPause, onResume, onComplete }) {
 
   const statusStyles = {
     Completed: "bg-emerald-100 text-emerald-600",
-    Running:   "bg-indigo-100 text-indigo-600",
+    Running:   "bg-seashore-50 text-seashore",
     Paused:    "bg-amber-100 text-amber-600",
     Idle:      "bg-slate-100 text-slate-600",
   };
@@ -116,7 +116,7 @@ function TaskCard({ task, onStart, onPause, onResume, onComplete }) {
         <div className="flex flex-wrap items-start gap-2">
           {!isRunning && !isPaused && !isCompleted && (
             <ActionBtn onClick={onStart} Icon={PlayCircle} label="Start"
-              gradient="bg-gradient-to-r from-[#111827] to-[#374151]" />
+              gradient="bg-gradient-to-r from-[#1A459D] to-[#2F61C8]" />
           )}
           {isRunning && (
             <ActionBtn onClick={onPause} Icon={PauseCircle} label="Pause"
@@ -139,7 +139,7 @@ function TaskCard({ task, onStart, onPause, onResume, onComplete }) {
           className={`h-full rounded-full transition-all duration-500 ${
             isCompleted
               ? "bg-gradient-to-r from-emerald-500 to-green-400"
-              : "bg-gradient-to-r from-[#111827] to-[#4b5563]"
+              : "bg-gradient-to-r from-[#1A459D] to-[#2F61C8]"
           }`}
           style={{ width: `${progress}%` }}
         />
@@ -325,11 +325,11 @@ export default function WorkTracker() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 md:p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] p-4 md:p-6">
         <div className="mx-auto max-w-7xl">
 
           {/* HEADER */}
-          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] to-[#374151] p-8 text-white shadow-2xl">
+          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-5">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-white/10 backdrop-blur-md">
@@ -345,8 +345,8 @@ export default function WorkTracker() {
 
           {/* STATS */}
           <div className="mb-6 sm:mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
-            <StatCard icon={Clock3}     label="Total Time" value={formatTime(totalTime)}           color="bg-gradient-to-r from-[#111827] to-[#374151]" />
-            <StatCard icon={PlayCircle} label="Running"    value={activeTasks.filter((t) => t.running).length}  color="bg-gradient-to-r from-indigo-500 to-purple-600" />
+            <StatCard icon={Clock3}     label="Total Time" value={formatTime(totalTime)}           color="bg-gradient-to-r from-[#1A459D] to-[#2F61C8]" />
+            <StatCard icon={PlayCircle} label="Running"    value={activeTasks.filter((t) => t.running).length}  color="bg-gradient-to-r from-[#2455B8] to-[#5482DC]" />
             <StatCard icon={Target}     label="Completed"  value={completedTasks.length}            color="bg-gradient-to-r from-emerald-500 to-green-500" />
           </div>
 
@@ -368,15 +368,15 @@ export default function WorkTracker() {
                 type="text" placeholder="Task title" value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addTask()}
-                className="w-full sm:flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                className="w-full sm:flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
               />
               <input
                 type="text" placeholder="Description (optional)" value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full sm:flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                className="w-full sm:flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
               />
               <button onClick={addTask}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl shrink-0 cursor-pointer">
+                className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl shrink-0 cursor-pointer">
                 <Plus size={17} /> Add Task
               </button>
             </div>
@@ -386,7 +386,7 @@ export default function WorkTracker() {
           <div className="mb-8">
             <div className="mb-5 flex items-center gap-3">
               <h2 className="text-2xl font-black text-gray-900">Active Tasks</h2>
-              <span className="rounded-full bg-gradient-to-r from-[#111827] to-[#374151] px-3 py-1 text-xs font-bold text-white">{activeTasks.length}</span>
+              <span className="rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-3 py-1 text-xs font-bold text-white">{activeTasks.length}</span>
             </div>
             {activeTasks.length === 0 ? (
               <div className="rounded-[32px] border border-dashed border-gray-300 bg-white/95 p-12 text-center shadow-sm backdrop-blur-md">

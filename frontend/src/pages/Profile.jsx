@@ -356,9 +356,9 @@ export default function Profile() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 px-3 py-4 sm:px-5 md:px-6 lg:px-8">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] px-3 py-4 sm:px-5 md:px-6 lg:px-8">
         {/* HEADER HERO */}
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-r from-[#111827] via-[#1f2937] to-[#374151] p-5 text-white shadow-2xl sm:p-7 lg:p-8">
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-5 text-white shadow-2xl sm:p-7 lg:p-8">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-xl" />
           <div className="absolute bottom-0 left-1/3 h-52 w-52 rounded-full bg-white/5 blur-xl" />
           <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -435,7 +435,7 @@ export default function Profile() {
                   />
                 ) : null}
                 {!getAvatarUrl(tempProfile.avatarUrl) && (
-                  <div className="flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-full border-4 border-slate-200/80 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 text-3xl sm:text-4xl font-black text-white shadow-xl">
+                  <div className="flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-full border-4 border-seashore-100 bg-gradient-to-tr from-[#1A459D] via-[#2F61C8] to-[#5482DC] text-3xl sm:text-4xl font-black text-white shadow-xl">
                     {initials}
                   </div>
                 )}
@@ -443,7 +443,7 @@ export default function Profile() {
                 {/* CAMERA BADGE / TRIGGER */}
                 <label
                   htmlFor="profile-upload-input"
-                  className="absolute bottom-1 right-1 flex h-10 w-10 sm:h-11 sm:w-11 cursor-pointer items-center justify-center rounded-full bg-slate-900 hover:bg-indigo-600 text-white shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-white"
+                  className="absolute bottom-1 right-1 flex h-10 w-10 sm:h-11 sm:w-11 cursor-pointer items-center justify-center rounded-full bg-[#1A459D] hover:bg-[#15377E] text-white shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-white"
                   title="Upload profile picture"
                 >
                   {uploadingImage ? <Loader size={18} className="animate-spin" /> : <Camera size={18} />}
@@ -467,7 +467,7 @@ export default function Profile() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A459D] hover:bg-[#15377E] text-white px-3.5 py-1.5 text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-60"
                 >
                   <Upload size={13} />
                   <span>{getAvatarUrl(tempProfile.avatarUrl) ? "Change Photo" : "Upload Photo"}</span>
@@ -652,7 +652,7 @@ export default function Profile() {
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:bg-slate-800 active:scale-95 sm:w-auto cursor-pointer disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:from-[#15377E] hover:to-[#2455B8] active:scale-95 sm:w-auto cursor-pointer disabled:opacity-60"
                 >
                   {saving ? <Loader size={16} className="animate-spin" /> : <Save size={16} />}
                   <span>Save Changes</span>

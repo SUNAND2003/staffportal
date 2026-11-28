@@ -40,14 +40,14 @@ const normalisePriority = (p = "") => p.toUpperCase();
 
 const STATUS_STYLES = {
   Pending:       "bg-amber-100 text-amber-700",
-  "In Progress": "bg-indigo-100 text-indigo-700",
+  "In Progress": "bg-seashore-50 text-seashore",
   Completed:     "bg-emerald-100 text-emerald-700",
   "On Hold":     "bg-purple-100 text-purple-700",
 };
 
 const PRIORITY_STYLES = {
   HIGH:   "bg-red-100 text-red-600 border border-red-200",
-  MEDIUM: "bg-indigo-100 text-indigo-700 border border-indigo-200",
+  MEDIUM: "bg-seashore-50 text-seashore border border-seashore-200",
   LOW:    "bg-slate-100 text-slate-600 border border-slate-200",
 };
 
@@ -110,7 +110,7 @@ function TaskCard({ task, onStatusChange, onDelete, isEmployee }) {
           <select
             value={dbStatus}
             onChange={(e) => onStatusChange(task._id, e.target.value)}
-            className="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white"
+            className="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white"
           >
             {DB_STATUSES.map((s) => (
               <option key={s} value={s}>{normaliseStatus(s)}</option>
@@ -131,7 +131,7 @@ function TaskCard({ task, onStatusChange, onDelete, isEmployee }) {
       <div className="mt-5 flex flex-wrap items-center gap-5">
         {assignedName !== "—" && (
           <div className="flex items-center gap-2 text-sm text-gray-500">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#111827] to-[#374151] text-xs font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-xs font-bold text-white">
               {assignedInitials}
             </div>
             {assignedName}
@@ -152,8 +152,8 @@ function TaskCard({ task, onStatusChange, onDelete, isEmployee }) {
                 task.progress === 100
                   ? "bg-gradient-to-r from-emerald-500 to-green-400"
                   : task.progress > 40
-                  ? "bg-gradient-to-r from-[#111827] to-[#374151]"
-                  : "bg-gradient-to-r from-indigo-500 to-purple-500"
+                  ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8]"
+                  : "bg-gradient-to-r from-[#1A459D] to-[#5482DC]"
               }`}
               style={{ width: `${task.progress}%` }}
             />
@@ -284,21 +284,21 @@ export default function TaskManagement() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-4 md:p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#F4F7FC] via-white to-[#EBF1FA] p-4 md:p-6">
         <div className="mx-auto max-w-7xl">
 
           {/* HEADER */}
-          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#111827] to-[#374151] p-8 text-white shadow-2xl">
+          <div className="mb-8 rounded-[34px] bg-gradient-to-r from-[#0B1F4D] via-[#153A88] to-[#1A459D] p-8 text-white shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-5">
               <div>
                 <h1 className="text-3xl font-black md:text-4xl">Task Management</h1>
-                <p className="mt-2 text-white/80">
+                <p className="mt-2 text-blue-100/80">
                   {isEmployee ? "Your assigned tasks" : "Manage employee tasks professionally"}
                 </p>
               </div>
               <button
                 onClick={() => setShowModal(true)}
-                className="flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-bold text-gray-900 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
+                className="flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-bold text-[#1A459D] shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
               >
                 + {isEmployee ? "Create Task" : "Add Task"}
               </button>
@@ -309,7 +309,7 @@ export default function TaskManagement() {
           <div className="mb-8 flex flex-wrap gap-5">
             <StatCard icon="📋" label="Total Tasks"  value={total}      bg="bg-slate-100"  />
             <StatCard icon="🕒" label="Pending"      value={pending}    bg="bg-amber-100"  />
-            <StatCard icon="⚡" label="In Progress"  value={inProgress} bg="bg-indigo-100" />
+            <StatCard icon="⚡" label="In Progress"  value={inProgress} bg="bg-seashore-50" />
             <StatCard icon="✅" label="Completed"    value={completed}  bg="bg-emerald-100"/>
           </div>
 
@@ -320,7 +320,7 @@ export default function TaskManagement() {
                 type="text" value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tasks..."
-                className="min-w-[220px] flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                className="min-w-[220px] flex-1 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
               />
               {/* Status filters use DB values */}
               <div className="flex flex-wrap gap-2">
@@ -328,7 +328,7 @@ export default function TaskManagement() {
                   <button key={val} onClick={() => setFilterStatus(val)}
                     className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                       filterStatus === val
-                        ? "bg-gradient-to-r from-[#111827] to-[#374151] text-white shadow-lg"
+                        ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg"
                         : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
                     }`}>{label}</button>
                 ))}
@@ -339,7 +339,7 @@ export default function TaskManagement() {
                   <button key={val} onClick={() => setFilterPriority(val)}
                     className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                       filterPriority === val
-                        ? "bg-gradient-to-r from-[#111827] to-[#374151] text-white shadow-lg"
+                        ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg"
                         : "border border-gray-200 bg-white text-gray-600 hover:bg-slate-50"
                     }`}>{label}</button>
                 ))}
@@ -400,7 +400,7 @@ export default function TaskManagement() {
                 <div className="md:col-span-2">
                   <label className="mb-2 block text-sm font-semibold text-gray-600">Task Title *</label>
                   <input
-                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     placeholder="Enter task title"
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -411,7 +411,7 @@ export default function TaskManagement() {
                   <label className="mb-2 block text-sm font-semibold text-gray-600">Description</label>
                   <textarea
                     rows={4}
-                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     placeholder="Task description..."
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -422,7 +422,7 @@ export default function TaskManagement() {
                 <div>
                   <label className="mb-2 block text-sm font-semibold text-gray-600">Priority</label>
                   <select
-                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     value={form.priority}
                     onChange={(e) => setForm({ ...form, priority: e.target.value })}
                   >
@@ -437,7 +437,7 @@ export default function TaskManagement() {
                   <label className="mb-2 block text-sm font-semibold text-gray-600">Assign To</label>
                   {isEmployee ? (
                     <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-seashore-50 text-xs font-bold text-seashore border border-seashore-200">
                         {(authUser?.name || "U").split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
                       </div>
                       <span className="text-sm font-medium text-gray-700">{authUser?.name || "You"}</span>
@@ -445,7 +445,7 @@ export default function TaskManagement() {
                     </div>
                   ) : (
                     <select
-                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                      className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                       value={form.assignedTo}
                       onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
                     >
@@ -463,7 +463,7 @@ export default function TaskManagement() {
                   <label className="mb-2 block text-sm font-semibold text-gray-600">Due Date *</label>
                   <input
                     type="date"
-                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#111827] focus:bg-white focus:shadow-lg"
+                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-[#1A459D] focus:bg-white focus:shadow-lg"
                     value={form.dueDate}
                     onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
                   />
@@ -478,7 +478,7 @@ export default function TaskManagement() {
                 <button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#111827] to-[#374151] px-6 py-4 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1A459D] to-[#2F61C8] px-6 py-4 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   {submitting ? "Saving…" : isEmployee ? "Create Task" : "+ Add Task"}
                 </button>
