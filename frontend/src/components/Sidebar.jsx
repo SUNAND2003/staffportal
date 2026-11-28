@@ -82,7 +82,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           }} />
         </div>
 
-        <nav className="mt-2 flex flex-1 flex-col gap-3">
+        <nav className="mt-2 flex flex-1 flex-col gap-3 rounded-2xl bg-seashore-50 border border-seashore-100 p-2.5">
           {menus.map((menu, i) => {
             const active = location.pathname === menu.path;
             return (
@@ -95,7 +95,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                   text-[15px] font-semibold transition-all duration-300
                   ${active
                     ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg font-bold"
-                    : "bg-slate-50 text-slate-700 hover:bg-seashore-50 hover:text-[#1A459D]"
+                    : "bg-white text-slate-700 shadow-sm hover:bg-seashore-100/70 hover:text-[#1A459D]"
                   }
                 `}
               >

@@ -140,7 +140,7 @@ export default function AdminSidebar({
         </div>
 
         {/* MENU */}
-        <nav className="mt-2 flex flex-1 flex-col gap-3 px-2">
+        <nav className="mt-2 flex flex-1 flex-col gap-3 rounded-2xl bg-seashore-50 border border-seashore-100 p-2.5">
 
           {menus.map((menu, index) => {
 
@@ -161,7 +161,7 @@ export default function AdminSidebar({
                   ${
                     isActive
                       ? "bg-gradient-to-r from-[#1A459D] to-[#2F61C8] text-white shadow-lg font-bold"
-                      : "bg-slate-50 text-slate-700 hover:bg-seashore-50 hover:text-[#1A459D]"
+                      : "bg-white text-slate-700 shadow-sm hover:bg-seashore-100/70 hover:text-[#1A459D]"
                   }
                 `}
               >

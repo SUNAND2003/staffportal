@@ -586,7 +586,7 @@ useEffect(() => {
             </div>
 
             {/* PUNCH LOG EXPORT */}
-            <div className="overflow-hidden rounded-[32px] border border-gray-200 bg-white/95 shadow-sm">
+            <div className="overflow-visible rounded-[32px] border border-gray-200 bg-white/95 shadow-sm">
               <div className="border-b border-gray-100 px-6 py-5">
                 <h2 className="text-2xl font-black text-gray-900">Export Punch Log</h2>
                 <p className="mt-1 text-sm text-gray-500">Download all employee punch events as CSV</p>
@@ -693,7 +693,7 @@ useEffect(() => {
 
                     {/* Suggestion list */}
                     {empDropOpen && (
-                      <div className="absolute z-20 mt-2 w-full min-w-[240px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl">
+                      <div className="absolute bottom-full left-0 z-20 mb-2 w-full min-w-[240px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl">
                         <div className="max-h-52 overflow-y-auto">
                           {/* "All Employees" option always first */}
                           <button
